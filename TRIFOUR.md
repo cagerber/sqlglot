@@ -6,6 +6,11 @@ Upstream: [tobymao/sqlglot](https://github.com/tobymao/sqlglot) (`main` branch).
 
 Consumers pin via `[tool.uv.sources] sqlglot` (git `rev` or local editable checkout).
 
+## Changes in `30.17.0+trifour.23`
+
+- **Packaging fix** — `sqlglot.__version__` now matches the package metadata. `sqlglot/_version.py` was not regenerated for `30.17.0+trifour.21` or `30.17.0+trifour.22`, so it still said `30.11.0+trifour.20`; the `trifour-sqlglot` `30.17.0+trifour.22` wheel therefore reports two different versions. To identify that wheel, use `importlib.metadata.version("trifour-sqlglot")`.
+- No parser, dialect or generator changes.
+
 ## Changes in `30.11.0+trifour.20`
 
 - **Upstream merge** — merged `tobymao/sqlglot` `main` @ `93d16591` (57 commits past `17f7870b`; still on `v30.11.0` baseline).
